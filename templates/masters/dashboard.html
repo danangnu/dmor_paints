@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-light">
+        <strong>Masters</strong>
+    </div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap">
+            {% for t in tiles %}
+                <a href="{{ t.url }}" class="tile-link">
+                    <div class="card tile-card">
+                        <img src="{% static t.icon %}" alt="{{ t.title }}">
+                        <div class="tile-footer">
+                            {{ t.title }}
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<footer class="mt-5 text-center text-muted">
+    DMOR PAINTS Application © 2020-2021
+</footer>
+{% endblock %}
